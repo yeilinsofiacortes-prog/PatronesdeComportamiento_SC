@@ -1,0 +1,19 @@
+# Archivos compilados
+target/
+build/
+dist/
+
+# Archivos temporales
+*.class
+*.log
+
+# Configuración local de NetBeans
+nbproject/private/
+
+# Configuración personal del IDE
+.idea/
+.vscode/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

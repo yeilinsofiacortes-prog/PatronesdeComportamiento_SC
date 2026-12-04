@@ -68,8 +68,30 @@ public class Pedido {
     }
 
     public String getNombreEstado() {
-        return estado.obtenerNombre();
-    }
+    return estado.obtenerNombre();
+}
+
+// Métodos que delegan las operaciones al estado actual
+
+public void pagar() {
+    estado.pagar(this);
+}
+
+public void preparar() {
+    estado.preparar(this);
+}
+
+public void enviar() {
+    estado.enviar(this);
+}
+
+public void entregar() {
+    estado.entregar(this);
+}
+
+public void cancelar() {
+    estado.cancelar(this);
+}
 
     public EstrategiaEnvio getEstrategiaEnvio() {
         return estrategiaEnvio;

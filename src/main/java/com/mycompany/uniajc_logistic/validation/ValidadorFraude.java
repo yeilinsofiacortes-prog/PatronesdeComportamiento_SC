@@ -1,13 +1,29 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.uniajc_logistic.validation;
 
-/**
- *
- * @author Usuario
- */
-public class ValidadorFraude {
-    
+import com.mycompany.uniajc_logistic.model.Pedido;
+
+public class ValidadorFraude extends ValidadorBase {
+
+    private double limiteSospechoso;
+
+    public ValidadorFraude(double limiteSospechoso) {
+        this.limiteSospechoso = limiteSospechoso;
+    }
+
+    @Override
+    public ResultadoValidacion validar(Pedido pedido) {
+
+        if (pedido.calcularTotal() > limiteSospechoso
+                && !pedido.getCliente().tieneHistorialCompras()) {
+
+            return new ResultadoValidacion(
+                    false,
+                    "Pedido rechazado por posible fraude: "
+                    + "el valor supera el límite permitido "
+                    + "y el cliente no tiene historial de compras."
+            );
+        }
+
+        return validarSiguiente(pedido);
+    }
 }

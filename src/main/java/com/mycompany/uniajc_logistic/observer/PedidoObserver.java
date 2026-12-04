@@ -1,13 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package com.mycompany.uniajc_logistic.observer;
 
-/**
- *
- * @author Usuario
- */
+import com.mycompany.uniajc_logistic.model.Pedido;
+
 public interface PedidoObserver {
-    
+
+    void actualizar(Pedido pedido, String estadoAnterior, String estadoNuevo);
+
 }

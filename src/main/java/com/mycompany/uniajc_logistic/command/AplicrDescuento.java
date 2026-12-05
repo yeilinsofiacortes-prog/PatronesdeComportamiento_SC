@@ -1,3 +1,4 @@
+
 package com.mycompany.uniajc_logistic.command;
 
 import com.mycompany.uniajc_logistic.model.Pedido;
@@ -6,7 +7,6 @@ public class AplicrDescuento implements PedidoCommand {
 
     private final Pedido pedido;
     private final double nuevoDescuento;
-
     private double descuentoAnterior;
     private boolean ejecutado;
 
@@ -19,9 +19,7 @@ public class AplicrDescuento implements PedidoCommand {
     @Override
     public void ejecutar() {
         descuentoAnterior = pedido.getDescuento();
-
         pedido.aplicarDescuento(nuevoDescuento);
-
         ejecutado = true;
 
         System.out.println("Descuento aplicado correctamente.");
@@ -31,12 +29,17 @@ public class AplicrDescuento implements PedidoCommand {
     public void undo() {
         if (!ejecutado) {
             throw new IllegalStateException(
-                    "No se puede deshacer un comando que no se ha ejecutado."
+                "No se puede deshacer un comando no ejecutado."
+            );
+        }
+
+        if ("Enviado".equalsIgnoreCase(pedido.getNombreEstado())) {
+            throw new IllegalStateException(
+                "No se puede deshacer el descuento porque el pedido ya fue enviado."
             );
         }
 
         pedido.aplicarDescuento(descuentoAnterior);
-
         ejecutado = false;
 
         System.out.println("Descuento deshecho correctamente.");
